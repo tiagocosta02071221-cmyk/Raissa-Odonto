@@ -1,6 +1,7 @@
 /**
  * Dra. Raissa Relvas — Site Institucional
- * Interatividade: Header scroll, Menu mobile, Scroll Reveal, Filtro de Procedimentos e Nav ativa.
+ * Interatividade: Header scroll, Menu mobile, Scroll Reveal,
+ * Filtro de Procedimentos, FAQ Accordion, Copiar Endereço e Nav ativa.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initScrollReveal();
   initProcedureFilters();
+  initFaqAccordion();
+  initCopyButtons();
   initActiveNavTracking();
   updateCopyrightYear();
 });
@@ -105,6 +108,51 @@ function initProcedureFilters() {
           card.classList.add('is-visible');
         }
       });
+    });
+  });
+}
+
+function initFaqAccordion() {
+  const triggers = document.querySelectorAll('.faq-trigger');
+  if (!triggers.length) return;
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      const panel = trigger.nextElementSibling;
+      if (!panel) return;
+
+      triggers.forEach((other) => {
+        if (other !== trigger) {
+          other.setAttribute('aria-expanded', 'false');
+          if (other.nextElementSibling) {
+            other.nextElementSibling.hidden = true;
+          }
+        }
+      });
+
+      trigger.setAttribute('aria-expanded', String(!isExpanded));
+      panel.hidden = isExpanded;
+    });
+  });
+}
+
+function initCopyButtons() {
+  const buttons = document.querySelectorAll('.copy-btn[data-copy]');
+  if (!buttons.length || !navigator.clipboard) return;
+
+  buttons.forEach((btn) => {
+    const originalText = btn.textContent.trim();
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = 'Endereço copiado!';
+        window.setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2200);
+      } catch {
+        // Fallback silently if clipboard permission is denied
+      }
     });
   });
 }

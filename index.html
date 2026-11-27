@@ -122,7 +122,7 @@
           >
             Agendar pelo WhatsApp
           </a>
-          <p class="mobile-meta">Av. Getúlio Vargas, 22-25 · Bauru, SP</p>
+          <p class="mobile-meta">Av. Getúlio Vargas, 22-25 · Parque Jardim Europa · Bauru, SP</p>
         </div>
       </nav>
     </div>
@@ -133,20 +133,20 @@
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="eyebrow reveal" data-delay="0">
+          <div class="eyebrow hero-enter" style="--enter-delay: 0ms;">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Bauru · São Paulo · CRO-SP 108570</span>
+            <span>Parque Jardim Europa · Bauru, SP · CRO-SP 108570</span>
           </div>
 
-          <h1 class="hero-title reveal" data-delay="80">
-            Cuidado odontológico com <em>leveza</em>, clareza e respeito ao seu tempo.
+          <h1 class="hero-title hero-enter" style="--enter-delay: 90ms;">
+            Odontologia com <em>leveza</em>, clareza e respeito ao seu tempo.
           </h1>
 
-          <p class="hero-description reveal" data-delay="160">
+          <p class="hero-description hero-enter" style="--enter-delay: 170ms;">
             Sou a <strong>Dra. Raissa Relvas</strong>, cirurgiã-dentista dedicada a um atendimento humanizado e transparente — pensado para acolher desde quem busca estética e prevenção até quem sente receio ao ir ao dentista.
           </p>
 
-          <div class="hero-actions reveal" data-delay="240">
+          <div class="hero-actions hero-enter" style="--enter-delay: 250ms;">
             <a
               href="https://wa.me/5514997573250?text=Ol%C3%A1%2C%20Dra.%20Raissa!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
               target="_blank"
@@ -156,17 +156,17 @@
               <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
               </svg>
-              Agendar pelo WhatsApp
+              Agendar avaliação no WhatsApp
             </a>
             <a href="#procedimentos" class="btn btn-ghost">
-              Conhecer procedimentos
+              Explorar procedimentos
               <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
               </svg>
             </a>
           </div>
 
-          <dl class="hero-highlights reveal" data-delay="320">
+          <dl class="hero-highlights hero-enter" style="--enter-delay: 330ms;">
             <div class="highlight-item">
               <dt>Atendimento</dt>
               <dd>Seg a Sáb · 08h às 18h</dd>
@@ -174,7 +174,7 @@
             <div class="highlight-divider" aria-hidden="true"></div>
             <div class="highlight-item">
               <dt>Localização</dt>
-              <dd>Parque Jardim Europa, Bauru</dd>
+              <dd>Av. Getúlio Vargas, 22-25</dd>
             </div>
             <div class="highlight-divider" aria-hidden="true"></div>
             <div class="highlight-item">
@@ -184,7 +184,8 @@
           </dl>
         </div>
 
-        <div class="hero-media reveal" data-delay="120">
+        <div class="hero-media hero-enter" style="--enter-delay: 140ms;">
+          <div class="hero-frame-backdrop" aria-hidden="true"></div>
           <div class="hero-image-frame">
             <img
               src="assets/images/hero-consultorio.jpg"
@@ -192,14 +193,22 @@
               width="900"
               height="1200"
               loading="eager"
+              fetchpriority="high"
             />
           </div>
-          <div class="hero-floating-card" aria-label="Informações de registro profissional">
-            <span class="floating-label">Atendimento Humanizado</span>
-            <p class="floating-value">Explicações claras em cada etapa do tratamento.</p>
+          <div class="hero-caption">
+            <span class="hero-caption-kicker">Atendimento Humanizado</span>
+            <p class="hero-caption-text">Explicações claras e ambiente tranquilo em cada etapa da consulta.</p>
           </div>
         </div>
       </div>
+
+      <a href="#sobre" class="scroll-cue" aria-label="Rolar para saber mais sobre a Dra. Raissa">
+        <span>Conheça a Dra. Raissa</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6"/>
+        </svg>
+      </a>
     </section>
 
     <!-- Sobre Section -->
@@ -217,7 +226,7 @@
           </div>
           <div class="about-badge">
             <span class="badge-title">CRO-SP 108570</span>
-            <span class="badge-sub">Cirurgiã-Dentista</span>
+            <span class="badge-sub">Cirurgiã-Dentista · Bauru</span>
           </div>
         </div>
 
@@ -227,28 +236,32 @@
             Um olhar atento para a sua saúde bucal — e para como você se sente na cadeira.
           </h2>
 
-          <div class="about-prose reveal" data-delay="140">
+          <blockquote class="about-quote reveal" data-delay="120">
+            “Quando você entende cada etapa do cuidado e é ouvido sem pressa, o medo dá lugar à confiança.”
+          </blockquote>
+
+          <div class="about-prose reveal" data-delay="160">
             <p>
               Ir ao dentista não precisa ser uma experiência tensa. A prática da <strong>Dra. Raissa Jorge Relvas</strong> em Bauru nasce da convicção de que a técnica odontológica precisa caminhar lado a lado com escuta genuína, paciência e respeito ao ritmo de cada paciente.
             </p>
             <p>
-              Cada consulta começa com uma conversa sem pressa e explicações detalhadas sobre o diagnóstico e as opções de tratamento, para que adultos, crianças e pacientes que já tiveram experiências difíceis no passado se sintam seguros e no controle de cada decisão.
+              Cada consulta começa com uma conversa tranquila e explicações detalhadas sobre o diagnóstico e as possibilidades de tratamento, para que adultos, crianças e pessoas que já tiveram experiências difíceis no passado se sintam seguras em cada decisão.
             </p>
           </div>
 
           <div class="about-pillars reveal" data-delay="220">
-            <div class="pillar-card">
+            <div class="pillar-item">
               <span class="pillar-number">01</span>
               <div>
                 <h3 class="pillar-title">Comunicação transparente</h3>
-                <p class="pillar-text">Você entende o porquê de cada etapa antes de qualquer procedimento ser iniciado.</p>
+                <p class="pillar-text">Você compreende o diagnóstico e o plano de cuidados antes de qualquer procedimento.</p>
               </div>
             </div>
-            <div class="pillar-card">
+            <div class="pillar-item">
               <span class="pillar-number">02</span>
               <div>
                 <h3 class="pillar-title">Acolhimento sem julgamentos</h3>
-                <p class="pillar-text">Cuidado especial com quem sente ansiedade ou receio, além de atendimento lúdico para crianças.</p>
+                <p class="pillar-text">Cuidado especial com quem sente ansiedade ou receio, além de atendimento lúdico infantil.</p>
               </div>
             </div>
           </div>
@@ -304,7 +317,7 @@
 
         <!-- Procedures Filter Tabs -->
         <div class="filter-bar reveal" role="tablist" aria-label="Filtrar procedimentos por categoria">
-          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Todos os tratamentos</button>
           <button type="button" class="filter-btn" data-filter="prevencao" role="tab" aria-selected="false">Prevenção &amp; Família</button>
           <button type="button" class="filter-btn" data-filter="estetica" role="tab" aria-selected="false">Estética &amp; Ortodontia</button>
           <button type="button" class="filter-btn" data-filter="reabilitacao" role="tab" aria-selected="false">Reabilitação &amp; Saúde</button>
@@ -321,6 +334,17 @@
             <p class="procedure-desc">
               Avaliação clínica minuciosa, orientação de higiene e limpeza dental profissional para manter dentes e gengivas saudáveis.
             </p>
+            <a
+              href="https://wa.me/5514997573250?text=Ol%C3%A1%2C%20Dra.%20Raissa!%20Gostaria%20de%20agendar%20uma%20Consulta%20Geral%20e%20Profilaxia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="procedure-cta"
+            >
+              Agendar avaliação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
           </article>
 
           <article class="procedure-card reveal" data-category="estetica">
@@ -332,6 +356,17 @@
             <p class="procedure-desc">
               Soluções estéticas planejadas com naturalidade — incluindo clareamento dental, facetas e lentes de contato dental.
             </p>
+            <a
+              href="https://wa.me/5514997573250?text=Ol%C3%A1%2C%20Dra.%20Raissa!%20Gostaria%20de%20saber%20mais%20sobre%20Clareamento%2C%20Facetas%20e%20Lentes."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="procedure-cta"
+            >
+              Tirar dúvidas no WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
           </article>
 
           <article class="procedure-card reveal" data-category="estetica">
@@ -343,6 +378,17 @@
             <p class="procedure-desc">
               Correção do alinhamento dentário e da mordida com aparelhos ortodônticos convencionais ou alinhadores transparentes.
             </p>
+            <a
+              href="https://wa.me/5514997573250?text=Ol%C3%A1%2C%20Dra.%20Raissa!%20Gostaria%20de%20saber%20mais%20sobre%20Ortodontia%20e%20Alinhadores."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="procedure-cta"
+            >
+              Agendar avaliação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
           </article>
 
           <article class="procedure-card reveal" data-category="reabilitacao">
@@ -354,6 +400,17 @@
             <p class="procedure-desc">
               Reposição funcional e estética de dentes ausentes com implantes dentários, próteses unitárias e prótese protocolo.
             </p>
+            <a
+              href="https://wa.me/5514997573250?text=Ol%C3%A1%2C%20Dra.%20Raissa!%20Gostaria%20de%20saber%20mais%20sobre%20Implantes%20e%20Pr%C3%B3teses."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="procedure-cta"
+            >
+              Agendar avaliação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
           </article>
 
           <article class="procedure-card reveal" data-category="prevencao">
@@ -365,6 +422,17 @@
             <p class="procedure-desc">
               Atendimento acolhedor, paciente e lúdico para crianças, construindo uma relação positiva com o cuidado bucal desde cedo.
             </p>
+            <a
+              href="https://wa.me/5514997573250?text=Ol%C3%A1%2C%20Dra.%20Raissa!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20Odontopediatria."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="procedure-cta"
+            >
+              Agendar para criança
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
           </article>
 
           <article class="procedure-card reveal" data-category="reabilitacao">
@@ -376,6 +444,17 @@
             <p class="procedure-desc">
               Tratamento de canal focado em conforto e preservação dentária, além de cuidados especializados para a saúde periodontal.
             </p>
+            <a
+              href="https://wa.me/5514997573250?text=Ol%C3%A1%2C%20Dra.%20Raissa!%20Gostaria%20de%20agendar%20avalia%C3%A7%C3%A3o%20para%20Canal%20ou%20Periodontia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="procedure-cta"
+            >
+              Agendar avaliação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
           </article>
 
           <article class="procedure-card reveal" data-category="reabilitacao">
@@ -387,6 +466,17 @@
             <p class="procedure-desc">
               Diagnóstico e manejo de apertamento dental, desgaste dos dentes e desconfortos na articulação temporomandibular.
             </p>
+            <a
+              href="https://wa.me/5514997573250?text=Ol%C3%A1%2C%20Dra.%20Raissa!%20Gostaria%20de%20saber%20mais%20sobre%20tratamento%20para%20Bruxismo%20e%20DTM."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="procedure-cta"
+            >
+              Agendar avaliação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
           </article>
 
           <article class="procedure-card reveal" data-category="estetica">
@@ -398,6 +488,17 @@
             <p class="procedure-desc">
               Procedimentos de harmonização orofacial e cirurgias orais menores, como extrações de siso e atendimentos de urgência.
             </p>
+            <a
+              href="https://wa.me/5514997573250?text=Ol%C3%A1%2C%20Dra.%20Raissa!%20Gostaria%20de%20saber%20mais%20sobre%20Harmoniza%C3%A7%C3%A3o%20ou%20Cirurgias."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="procedure-cta"
+            >
+              Agendar avaliação
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
           </article>
         </div>
       </div>
@@ -462,6 +563,55 @@
             <p>Funcionamento de segunda a sábado, das 8h às 18h, facilitando o encaixe na sua rotina semanal.</p>
           </div>
         </div>
+
+        <!-- FAQ Minimalista -->
+        <div class="faq-block reveal" data-delay="120">
+          <div class="faq-header">
+            <span class="section-tag">Dúvidas frequentes</span>
+            <h3 class="faq-heading">Antes da sua primeira consulta</h3>
+          </div>
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Como funciona o agendamento de consultas?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>O agendamento é feito diretamente pelo WhatsApp no número (14) 99757-3250. Você pode escolher o melhor horário entre segunda e sábado, das 08h às 18h.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Tenho medo ou ansiedade ao ir ao dentista. Como é o atendimento?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>O consultório tem foco em atendimento humanizado: tudo é explicado antes de começar, respeitamos o seu tempo com pausas combinadas e conduzimos cada etapa com calma.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>A Dra. Raissa atende crianças?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>Sim. O consultório realiza atendimento em Odontopediatria com abordagem paciente e lúdica, ideal para construir confiança desde as primeiras consultas.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Onde fica o consultório em Bauru?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>Na Av. Getúlio Vargas, 22-25, Parque Jardim Europa, Bauru - SP (CEP 17017-383).</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -488,6 +638,13 @@
               <div>
                 <h3>Endereço</h3>
                 <p>Av. Getúlio Vargas, 22-25 — Parque Jardim Europa<br />Bauru - SP, CEP 17017-383</p>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="Av. Getúlio Vargas, 22-25 - Parque Jardim Europa, Bauru - SP, 17017-383"
+                >
+                  Copiar endereço
+                </button>
               </div>
             </div>
 
