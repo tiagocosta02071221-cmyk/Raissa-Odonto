@@ -1,52 +1,52 @@
 /**
- * Dra. Raissa Relvas — Site Institucional v3
- * Header scroll · Mobile menu · Scroll Reveal · Procedure filter
- * FAQ accordion · Copy button · Active nav tracking · Year
+ * Dra. Raissa Relvas — v4 Premium Final
+ * Interatividade completa: header · menu · reveal escalonado · filtro
+ * FAQ · copy · nav ativa · parallax leve no hero · marquee pause
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initStickyHeader();
+  initHeader();
   initMobileMenu();
   initScrollReveal();
   initProcedureFilters();
-  initFaqAccordion();
+  initFaq();
   initCopyButtons();
-  initActiveNavTracking();
-  updateCopyrightYear();
+  initActiveNav();
+  initHeroParallax();
+  initMarqueePause();
+  updateYear();
 });
 
-/* ---- Sticky header ------------------------------------------------------- */
-function initStickyHeader() {
-  const header = document.getElementById('site-header');
-  if (!header) return;
-  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+/* ---- Header -------------------------------------------------------------- */
+function initHeader() {
+  const h = document.getElementById('site-header');
+  if (!h) return;
+  const update = () => h.classList.toggle('is-scrolled', window.scrollY > 24);
   update();
   window.addEventListener('scroll', update, { passive: true });
 }
 
 /* ---- Mobile menu --------------------------------------------------------- */
 function initMobileMenu() {
-  const toggle = document.getElementById('menu-toggle');
+  const btn    = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
-  if (!toggle || !drawer) return;
+  if (!btn || !drawer) return;
 
-  const set = (open) => {
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  const set = open => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     drawer.setAttribute('aria-hidden', String(!open));
     drawer.classList.toggle('is-open', open);
   };
 
-  toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
-      set(false); toggle.focus();
-    }
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) { set(false); btn.focus(); }
   });
 }
 
-/* ---- Scroll Reveal ------------------------------------------------------- */
+/* ---- Scroll Reveal (escalonado por grupo) -------------------------------- */
 function initScrollReveal() {
   const els = document.querySelectorAll('.reveal');
   if (!els.length) return;
@@ -56,6 +56,13 @@ function initScrollReveal() {
     return;
   }
 
+  // Auto-stagger siblings inside the same parent
+  document.querySelectorAll('.procedures-grid, .differentials-grid, .diff-list, .about-facts, .trust-grid').forEach(parent => {
+    parent.querySelectorAll('.reveal').forEach((el, i) => {
+      if (!el.dataset.delay) el.dataset.delay = String(i * 70);
+    });
+  });
+
   const obs = new IntersectionObserver((entries, o) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -63,7 +70,7 @@ function initScrollReveal() {
       setTimeout(() => entry.target.classList.add('is-visible'), delay);
       o.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
 
   els.forEach(el => obs.observe(el));
 }
@@ -76,10 +83,10 @@ function initProcedureFilters() {
 
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
+      const f = btn.dataset.filter;
       btns.forEach(b => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
       cards.forEach(card => {
-        const show = filter === 'all' || card.dataset.category === filter;
+        const show = f === 'all' || card.dataset.category === f;
         card.classList.toggle('is-hidden', !show);
         if (show) card.classList.add('is-visible');
       });
@@ -87,19 +94,15 @@ function initProcedureFilters() {
   });
 }
 
-/* ---- FAQ accordion ------------------------------------------------------- */
-function initFaqAccordion() {
+/* ---- FAQ ----------------------------------------------------------------- */
+function initFaq() {
   document.querySelectorAll('.faq-trigger').forEach(trigger => {
     trigger.addEventListener('click', () => {
       const open = trigger.getAttribute('aria-expanded') === 'true';
-
-      // Close all
       document.querySelectorAll('.faq-trigger').forEach(t => {
         t.setAttribute('aria-expanded', 'false');
         if (t.nextElementSibling) t.nextElementSibling.hidden = true;
       });
-
-      // Toggle clicked
       if (!open) {
         trigger.setAttribute('aria-expanded', 'true');
         if (trigger.nextElementSibling) trigger.nextElementSibling.hidden = false;
@@ -108,7 +111,7 @@ function initFaqAccordion() {
   });
 }
 
-/* ---- Copy-to-clipboard --------------------------------------------------- */
+/* ---- Copy button --------------------------------------------------------- */
 function initCopyButtons() {
   if (!navigator.clipboard) return;
   document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
@@ -117,31 +120,53 @@ function initCopyButtons() {
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
         btn.textContent = '✓ Copiado!';
-        setTimeout(() => btn.textContent = orig, 2200);
+        setTimeout(() => (btn.textContent = orig), 2200);
       } catch { /* silent */ }
     });
   });
 }
 
-/* ---- Active nav tracking ------------------------------------------------- */
-function initActiveNavTracking() {
+/* ---- Active nav ---------------------------------------------------------- */
+function initActiveNav() {
   const sections = document.querySelectorAll('main section[id]');
   const links    = document.querySelectorAll('.nav-desktop .nav-link');
   if (!sections.length || !links.length || !('IntersectionObserver' in window)) return;
 
   const obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const id = entry.target.id;
-      links.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === `#${id}`));
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === `#${e.target.id}`));
     });
   }, { rootMargin: '-35% 0px -55% 0px' });
 
   sections.forEach(s => obs.observe(s));
 }
 
-/* ---- Copyright year ------------------------------------------------------ */
-function updateCopyrightYear() {
+/* ---- Hero subtle parallax on scroll ------------------------------------- */
+function initHeroParallax() {
+  const visual = document.querySelector('.hero-visual');
+  if (!visual || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const update = () => {
+    const scrollY = window.scrollY;
+    if (scrollY > window.innerHeight) return;
+    visual.style.transform = `translateY(${scrollY * 0.08}px)`;
+  };
+
+  window.addEventListener('scroll', update, { passive: true });
+}
+
+/* ---- Pause marquee on hover ---------------------------------------------- */
+function initMarqueePause() {
+  const track = document.querySelector('.hero-marquee-track');
+  if (!track) return;
+  const marquee = track.parentElement;
+  marquee.addEventListener('mouseenter', () => (track.style.animationPlayState = 'paused'));
+  marquee.addEventListener('mouseleave', () => (track.style.animationPlayState = 'running'));
+}
+
+/* ---- Year ---------------------------------------------------------------- */
+function updateYear() {
   const el = document.getElementById('current-year');
   if (el) el.textContent = String(new Date().getFullYear());
 }
